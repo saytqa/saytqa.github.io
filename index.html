@@ -63,7 +63,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <header class="top">
   <div class="w">
     <a class="logo" href="#top">Sayt<b>qa</b>.kz</a>
-    <nav aria-label="Разделы"><a href="#what" data-t="n1">Что входит</a><a href="#examples" data-t="n2">Примеры</a><a href="#price" data-t="n3">Цена</a><a href="#faq" data-t="n4">Вопросы</a></nav>
+    <nav aria-label="Разделы"><a href="#what" data-t="n1">Что входит</a><a href="#examples" data-t="n2">Примеры</a><a href="#price" data-t="n3">Цена</a><a href="#reviews" data-t="n6">Отзывы</a><a href="#faq" data-t="n4">Вопросы</a></nav>
     <div class="lang" role="group" aria-label="Язык / Тіл"><button type="button" data-l="kk" aria-pressed="false">Қаз</button><button type="button" data-l="ru" aria-pressed="true">Рус</button></div>
     <a class="btn pri" href="#contact" data-t="n5">Написать</a>
   </div>
@@ -199,6 +199,41 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </section>
 
 <style>
+.rv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:start}
+.rvlist{display:grid;gap:16px;margin-top:28px}
+.rcard{border:2px solid var(--line);border-radius:20px;padding:22px}
+.rcard .st{color:#f5a400;font-size:20px;letter-spacing:2px}
+.rcard p{margin-top:10px;font-size:17px}
+.rcard small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+.empty{background:var(--soft);border-radius:20px;padding:26px}
+.empty b{display:block;font-size:22px;margin-bottom:6px}
+.empty p{color:var(--mute)}
+#rform{border:2px solid var(--line)}
+.stars{display:flex;gap:6px;margin-top:6px}
+.stars button{width:48px;min-height:48px;padding:0;background:var(--soft);color:#c9cfd1;font-size:26px;border-radius:12px}
+.stars button[aria-pressed=true]{color:#f5a400}
+@media(max-width:860px){.rv .w{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="rv" id="reviews">
+  <div class="w">
+    <div>
+      <h2 data-t="rh">Отзывы</h2>
+      <div class="rvlist" id="rvlist"></div>
+    </div>
+    <form id="rform" novalidate>
+      <h3 style="font-size:24px" data-t="rfh">Оставить отзыв</h3>
+      <label><span data-t="r1">Ваше имя</span><input id="rname" autocomplete="given-name"></label>
+      <label><span data-t="r2">Ваш бизнес</span><input id="rbiz" autocomplete="organization"></label>
+      <div><span style="font-weight:600;font-size:15px" data-t="r3" id="rstl">Оценка</span><div class="stars" id="stars" role="group" aria-labelledby="rstl"></div></div>
+      <label><span data-t="r4">Отзыв</span><textarea id="rtext" aria-describedby="rerr"></textarea></label>
+      <div class="err" id="rerr" hidden data-t="rerr">Напишите несколько слов</div>
+      <button class="wa" type="submit" data-t="rb">Отправить отзыв</button>
+      <div class="hint" style="margin:0" data-t="rn">Отзыв появится на сайте после проверки.</div>
+    </form>
+  </div>
+</section>
+
+<style>
 .faq{background:var(--soft)}
 .faq .w{max-width:860px}
 details{border-bottom:1px solid light-dark(#cfe5e8,#24393c)}
@@ -225,9 +260,13 @@ details p{color:var(--mute);padding:0 0 22px;max-width:40em}
 .who span{opacity:.85}
 form{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:16px}
 label{font-weight:600;font-size:15px;display:block}
-input,select{width:100%;font:inherit;font-size:16px;min-height:50px;border-radius:12px;border:2px solid var(--line);padding:0 14px;margin-top:6px;background:var(--bg);color:var(--ink)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;border-radius:12px;border:2px solid var(--line);padding:0 14px;margin-top:6px;background:var(--bg);color:var(--ink)}
 input[aria-invalid=true]{border-color:#c8102e}
 .err{color:#c8102e;font-size:14px;margin-top:6px}
+textarea{min-height:110px;padding:12px 14px;resize:vertical;line-height:1.45}
+.hint{font-size:13px;color:var(--mute);margin-top:6px;font-weight:400}
+input[type=file]{padding:10px 12px;min-height:auto}
+.fnote{background:var(--soft);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:15px}
 .wa{background:#1fa855;color:#fff;width:100%}.wa:hover{background:#178f47}
 footer{padding:28px 0;font-size:14px;color:var(--mute)}
 @media(max-width:860px){.ct .w{grid-template-columns:1fr;gap:28px}}
@@ -236,7 +275,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
   <div class="w">
     <div>
       <h2 data-t="ch">Оставьте заявку</h2>
-      <p class="lead" data-t="cl">Заполните три поля, и заявка откроется в WhatsApp у менеджера. Ответим в течение дня.</p>
+      <p class="lead" data-t="cl">Расскажите о своём бизнесе, добавьте идеи и фото. Заявка откроется в WhatsApp у менеджера, ответим в течение дня.</p>
       <div class="who">
         <div><span data-t="m1">Менеджер: заказ и цена</span><br><a href="https://wa.me/77715105659">+7 771 510 56 59</a></div>
         <div><span data-t="m2">Разработчик сайтов</span><br><a href="https://wa.me/77473401538">+7 747 340 15 38</a></div>
@@ -247,7 +286,11 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
       <div class="err" id="bizerr" hidden data-t="ferr">Напишите название бизнеса</div>
       <label><span data-t="f2">Чем занимаетесь</span><select id="kind"></select></label>
       <label><span data-t="f3">Город</span><input id="city" autocomplete="address-level2"></label>
+      <label><span data-t="f4">Instagram (если есть)</span><input id="insta" placeholder="@vash_biznes" autocapitalize="none"></label>
+      <label><span data-t="f5">Ваши идеи для сайта</span><textarea id="ideas" data-tp="f5p" placeholder="Например: хочу меню с фото, запись онлайн, тёмные цвета"></textarea></label>
+      <label><span data-t="f6">Фото вашего бизнеса</span><input id="photos" type="file" accept="image/*" multiple><div class="hint" data-t="f6h">Выберите фото, чтобы мы знали, сколько их. Сами фото прикрепите в чате WhatsApp после отправки.</div></label>
       <button class="wa" type="submit" data-t="fb">Отправить в WhatsApp</button>
+      <div class="fnote" id="fnote" hidden data-t="fnote">Откроется WhatsApp с вашей заявкой. Фото прикрепите в чате через скрепку 📎</div>
     </form>
   </div>
 </section>
@@ -269,9 +312,11 @@ const KK={
  ph:'Баға',pl:'Баға қызметтеріңіздің, тауарларыңыздың және бөлімдеріңіздің санына байланысты. Мысалды тегін жасаймын: ұнамаса, ештеңе төлемейсіз.',
  amt:'15–30 мың ₸',pb:'Сайтқа тапсырыс беру',pn:'Нақты баға сайттың көлеміне және қажетті бөлімдерге байланысты.',
  fh:'Сұрақтар',
- ch:'Өтінім қалдырыңыз',cl:'Үш жолды толтырыңыз, өтінім менеджердің WhatsApp-ында ашылады. Бір күн ішінде жауап береміз.',
+ ch:'Өтінім қалдырыңыз',cl:'Бизнесіңіз туралы айтып, идеялар мен фотолар қосыңыз. Өтінім менеджердің WhatsApp-ында ашылады, бір күн ішінде жауап береміз.',
  m1:'Менеджер: тапсырыс және баға',m2:'Сайт әзірлеушісі',
  f1:'Бизнес атауы',f2:'Немен айналысасыз',f3:'Қала',fb:'WhatsApp-қа жіберу',ferr:'Бизнес атауын жазыңыз',
+ n6:'Пікірлер',f4:'Instagram (бар болса)',f5:'Сайтқа арналған идеяларыңыз',f5p:'Мысалы: фотосы бар мәзір, онлайн жазылу, қою түстер',f6:'Бизнесіңіздің фотолары',f6h:'Қанша фото екенін білуіміз үшін таңдаңыз. Фотолардың өзін жібергеннен кейін WhatsApp чатында тіркеңіз.',fnote:'WhatsApp өтініміңізбен ашылады. Фотоларды чатта қыстырғыш 📎 арқылы тіркеңіз.',
+ rh:'Пікірлер',rfh:'Пікір қалдыру',r1:'Атыңыз',r2:'Бизнесіңіз',r3:'Баға',r4:'Пікір',rerr:'Бірнеше сөз жазыңыз',rb:'Пікір жіберу',rn:'Пікір тексерілгеннен кейін сайтта пайда болады.',
  ft:'Saytqa.kz — Қазақстандағы бизнеске арналған сайттар.',ft2:'Мысалдардағы фотолар — Wikimedia Commons, авторлары мысал беттерінде көрсетілген.'
 };
 const RU={};
@@ -285,7 +330,9 @@ const D={
   I:['Бесплатный пример до оплаты','Цены, заказ или запись, адрес','Версия для телефона','Настройка для Google','Правки, пока не понравится'],
   Q:[['Зачем сайт, если есть Instagram?','В Instagram сложно найти цены и услуги. На сайте всё на одной странице, клиент сразу может заказать или записаться, а Google показывает вас тем, кто ищет такие услуги рядом.'],['Сколько времени делается сайт?','Обычно несколько дней после того, как вы прислали услуги, фото и адрес.'],['Что нужно от меня?','Название и логотип, услуги или товары с ценами, 5–10 фото, адрес, часы работы, телефон и Instagram.'],['Можно потом поменять цены?','Да. Напишите, что изменилось, и я обновлю сайт.']],
   K:['Кафе или ресторан','Салон красоты','Магазин','Услуги','Другое'],
-  msg:(b,k,c)=>`Здравствуйте! Хочу сайт.\nБизнес: ${b}\nСфера: ${k}`+(c?`\nГород: ${c}`:'')
+  msg:(b,k,c,i,x,n)=>`Здравствуйте! Хочу сайт.\nБизнес: ${b}\nСфера: ${k}`+(c?`\nГород: ${c}`:'')+(i?`\nInstagram: ${i}`:'')+(x?`\nИдеи: ${x}`:'')+(n?`\nФото: ${n} шт.`:''),
+  rev:(nm,bz,r,t)=>`Отзыв о Saytqa.kz\nИмя: ${nm||'—'}\nБизнес: ${bz||'—'}\nОценка: ${'★'.repeat(r)}${'☆'.repeat(5-r)}\n${t}`,
+  empty:['Пока отзывов нет','Мы только начинаем. Закажите сайт и станьте первым, кто оставит отзыв.']
  },
  kk:{
   F:[['menu','Қызметтер мен бағалар','Мәзір, прайс немесе тауарлар каталогы — теңгедегі бағалармен және фотосуреттермен.'],['bag','Тапсырыс және жазылу','Клиент тапсырыс қалдырады немесе ыңғайлы уақытқа жазылады.'],['star','Бонустар мен акциялар','Клиенттер қайта келуі үшін жеңілдіктер, сыйлықтар және бонустар.'],['pin','Мекенжай мен жұмыс уақыты','Қай жерде орналасқаныңыз және қашан ашық екеніңіз.'],['g','Google-да іздеу','Жақын маңда сіздің қызметтеріңізді іздегенде табылуыңыз үшін баптау.'],['ph','Телефонға ыңғайлы','Кез келген смартфоннан оңай ашылады.']],
@@ -293,13 +340,18 @@ const D={
   I:['Төлемге дейін тегін мысал','Бағалар, тапсырыс немесе жазылу, мекенжай','Телефон нұсқасы','Google үшін баптау','Ұнағанша түзетулер'],
   Q:[['Instagram болса, сайт не үшін керек?','Instagram-да бағалар мен қызметтерді табу қиын. Сайтта бәрі бір бетте: клиент бірден тапсырыс бере немесе жазыла алады, ал Google сізді жақын жерден осындай қызметтерді іздегендерге көрсетеді.'],['Сайт қанша уақытта жасалады?','Әдетте қызметтерді, фотоларды және мекенжайды жібергеннен кейін бірнеше күнде.'],['Менен не керек?','Атауы мен логотип, бағалары бар қызметтер немесе тауарлар, 5–10 фото, мекенжай, жұмыс уақыты, телефон және Instagram.'],['Кейін бағаларды өзгертуге бола ма?','Иә. Не өзгергенін жазыңыз, мен сайтты жаңартамын.']],
   K:['Кафе немесе мейрамхана','Сұлулық салоны','Дүкен','Қызметтер','Басқа'],
-  msg:(b,k,c)=>`Сәлеметсіз бе! Сайт керек.\nБизнес: ${b}\nСала: ${k}`+(c?`\nҚала: ${c}`:'')
+  msg:(b,k,c,i,x,n)=>`Сәлеметсіз бе! Сайт керек.\nБизнес: ${b}\nСала: ${k}`+(c?`\nҚала: ${c}`:'')+(i?`\nInstagram: ${i}`:'')+(x?`\nИдеялар: ${x}`:'')+(n?`\nФото: ${n} дана`:''),
+  rev:(nm,bz,r,t)=>`Saytqa.kz туралы пікір\nАты: ${nm||'—'}\nБизнес: ${bz||'—'}\nБаға: ${'★'.repeat(r)}${'☆'.repeat(5-r)}\n${t}`,
+  empty:['Әзірге пікір жоқ','Біз енді бастап жатырмыз. Сайтқа тапсырыс беріп, бірінші пікір қалдырыңыз.']
  }
 };
 const $=i=>document.getElementById(i);
 const ck='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00a3b4" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang='ru';
+let lang='ru',rate=5;
+// Сюда добавляются настоящие отзывы после проверки: {n:'Имя',b:'Бизнес',r:5,t:'Текст'}
+const REVIEWS=[];
+const RUP=document.getElementById('ideas').placeholder;
 function render(){
  const d=D[lang];
  document.documentElement.lang=lang==='kk'?'kk':'ru';
@@ -309,17 +361,32 @@ function render(){
  $('steps').innerHTML=d.S.map(([t,x],n)=>`<div class="st"><b>${n+1}</b><h3>${t}</h3><p>${x}</p></div>`).join('');
  $('inc').innerHTML=d.I.map(t=>`<li>${ck}<span>${t}</span></li>`).join('');
  $('qs').innerHTML=d.Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+ $('ideas').placeholder=lang==='kk'?KK.f5p:RUP;
+ $('rvlist').innerHTML=REVIEWS.length?REVIEWS.map(r=>`<div class="rcard"><div class="st" aria-label="${r.r}/5">${'★'.repeat(r.r)}</div><p>${esc(r.t)}</p><small>${esc(r.n)}${r.b?' · '+esc(r.b):''}</small></div>`).join(''):`<div class="empty"><b>${d.empty[0]}</b><p>${d.empty[1]}</p></div>`;
+ $('stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-pressed="${i<=rate}" aria-label="${i}">★</button>`).join('');
  const sel=$('kind'),cur=sel.selectedIndex;
  sel.innerHTML=d.K.map(k=>`<option>${k}</option>`).join('');if(cur>0)sel.selectedIndex=cur;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(_){}render()});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){rate=+s.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s<=rate));return}
+ const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(_){}render()});
 try{const s=localStorage.getItem('lang');if(s==='kk'||s==='ru')lang=s}catch(_){}
-$('form').addEventListener('submit',e=>{
+const WA='https://wa.me/77715105659?text=';
+$('form').addEventListener('submit',async e=>{
  e.preventDefault();
- const b=$('biz').value.trim(),c=$('city').value.trim(),k=$('kind').value;
+ const b=$('biz').value.trim(),c=$('city').value.trim(),k=$('kind').value,i=$('insta').value.trim(),x=$('ideas').value.trim();
+ const files=[...$('photos').files];
  $('bizerr').hidden=!!b;$('biz').setAttribute('aria-invalid',!b);
  if(!b){$('biz').focus();return}
- location.href='https://wa.me/77715105659?text='+encodeURIComponent(D[lang].msg(b,k,c));
+ const text=D[lang].msg(b,k,c,i,x,files.length);
+ if(files.length)$('fnote').hidden=false;
+ setTimeout(()=>{location.href=WA+encodeURIComponent(text)},files.length?2500:0);
+});
+$('rform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const t=$('rtext').value.trim();
+ $('rerr').hidden=!!t;$('rtext').setAttribute('aria-invalid',!t);
+ if(!t){$('rtext').focus();return}
+ location.href=WA+encodeURIComponent(D[lang].rev($('rname').value.trim(),$('rbiz').value.trim(),rate,t));
 });
 render();
 }
