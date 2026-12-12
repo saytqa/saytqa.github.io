@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /primer.html
+Sitemap: https://saytqa.github.io/sitemap.xml

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня Самал — пример сайта</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Пример сайта кофейни на русском: большая фотография эспрессо на первом экране, меню-прайс с ценами в тенге и кнопками добавления, заказ навынос со временем готовности, бонусная карта со штампами, адрес и часы работы. Живые фотографии кофе, белый фон, вишнёво-красные и голубые цветные блоки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1e1a17,#f3efea);--mute:light-dark(#6a625b,#b5aca3);--line:light-dark(#e6e1dc,#2f2a26);--red:#8e1b2b;--sky:light-dark(#cfe2f3,#1d3346);--skyink:light-dark(#12324d,#dbeaf7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(34px,5.5vw,64px)}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+a.btn,button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:48px;padding:0 24px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}
+a.btn:active,button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #3b82c4;outline-offset:3px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:flex;flex-direction:column;color:#fff;padding:0;background:#1a120d}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,.1) 40%,rgba(0,0,0,.85) 100%),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 65%)}
+.hero>*{position:relative;z-index:1}
+.hero>.w{width:100%}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em;color:#fff;text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:22px}
+.bar nav a{color:#fff;text-decoration:none;font-weight:500;opacity:.9}
+.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hb{margin-top:auto;padding-bottom:56px}.hb h1,.hb p{text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero h1{font-size:clamp(44px,8.5vw,112px);max-width:11ch;animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:30em;margin:20px 0 28px;opacity:.92}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.w1{background:#fff;color:#1e1a17}.w1:hover{background:#f0ebe6}
+.o1{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}.o1:hover{background:rgba(255,255,255,.12)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:640px){.bar nav{display:none}.hb{padding-bottom:36px}.hero img{height:58%;object-position:65% 60%}.hero::after{background:linear-gradient(180deg,rgba(26,18,13,.35) 0,rgba(26,18,13,0) 20%,rgba(26,18,13,0) 42%,#1a120d 58%)}}
+</style>
+<header class="hero" id="home">
+  <img src="hero.webp" alt="Эспрессо льётся из кофемашины в белую чашку">
+  <div class="w bar">
+    <a class="logo" href="#home">Самал</a><a href="index.html" style="color:#fff;font-size:14px;opacity:.8;text-decoration:underline">← Saytqa.kz</a>
+    <nav aria-label="Разделы"><a href="#menu">Меню</a><a href="#order">Заказ</a><a href="#bonus">Бонусы</a><a href="#visit">Адрес</a></nav>
+  </div>
+  <div class="w hb">
+    <h1>Кофе без очереди</h1>
+    <p>Закажите на сайте и заберите готовым через 10 минут. Каждый шестой кофе — в подарок.</p>
+    <div class="acts">
+      <a class="btn w1" href="#menu">Открыть меню</a>
+      <a class="btn o1" href="#visit">Как добраться</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.mtop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:light-dark(#f2efec,#221e1b);padding:5px;border-radius:16px}
+.tabs button{background:transparent;color:var(--ink);min-height:44px;padding:0 18px;border-radius:12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{columns:2 420px;column-gap:64px}
+.row{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:22px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.row h3::after{content:"";flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+.row .pr{font-size:22px;font-weight:800;white-space:nowrap}
+.row p{margin:0;color:var(--mute);font-size:15px}
+.ctl{grid-row:2;grid-column:2;justify-self:end}
+.add{background:var(--red);color:#fff;min-height:44px;padding:0 18px}.add:hover{background:#a52435}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;padding:0;min-height:44px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.qty span{min-width:28px;text-align:center;font-weight:800}
+.mute{color:var(--mute);font-size:14px;margin:8px 0 0}
+</style>
+<section id="menu">
+  <div class="w">
+    <div class="mtop">
+      <div>
+        <h2>Меню</h2>
+        <p class="mute">Пример: позиции и цены придуманы для показа.</p>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Разделы меню"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<style>
+.ord{background:var(--sky);color:var(--skyink)}
+.ord .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start}
+.lines{margin-top:28px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid light-dark(#a9c6e0,#2e4a63);flex-wrap:wrap}
+.ln .qty button{color:inherit;box-shadow:inset 0 0 0 2px light-dark(#a9c6e0,#3d5d79)}
+.empty{padding:18px 0;font-size:18px}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:16px}
+form h3{font-size:26px}
+.lbl{font-weight:600;font-size:15px;display:block}
+input{width:100%;font:inherit;font-size:16px;min-height:50px;border-radius:12px;border:2px solid var(--line);padding:0 14px;margin-top:6px;background:var(--bg);color:var(--ink)}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.times button{background:light-dark(#f2efec,#221e1b);color:var(--ink);padding:0;border-radius:12px}
+.times button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sum{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+.tot{display:flex;justify-content:space-between;font-size:26px;font-weight:800}
+.go{background:var(--red);color:#fff;width:100%}.go:disabled{opacity:.4;cursor:default}
+.done{background:var(--sky);color:var(--skyink);border-radius:14px;padding:14px 16px;font-weight:600}
+@media(max-width:860px){.ord .w{grid-template-columns:1fr}}
+</style>
+<section class="ord" id="order">
+  <div class="w">
+    <div>
+      <h2>Ваш заказ</h2>
+      <div class="lines" id="lines"></div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Заберу сам</h3>
+      <div><span class="lbl" id="tl">Приготовить через</span><div class="times" id="times" role="group" aria-labelledby="tl"></div></div>
+      <label class="lbl">Имя<input id="nm" autocomplete="given-name"></label>
+      <label class="lbl">Телефон<input id="ph" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <div class="sum"><span>Бонусов за заказ</span><span id="bn">0</span></div>
+      <div class="tot"><span>Итого</span><span id="tt">0 ₸</span></div>
+      <button class="go" id="go" type="submit">Оформить заказ</button>
+      <div class="done" id="done" hidden></div>
+      <p class="mute" style="margin:0">Это пример: заказ никуда не отправляется.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.bon{background:var(--red);color:#fff}
+.bon .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.bon p{font-size:19px;opacity:.92;max-width:28em}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.st{aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.55);display:grid;place-items:center}
+.st.on{background:#fff;border-color:#fff}
+.left{font-size:24px;font-weight:800;margin-top:22px}
+.pts{opacity:.85;margin-top:4px}
+@media(max-width:760px){.bon .w{grid-template-columns:1fr;gap:32px}}
+</style>
+<section class="bon" id="bonus">
+  <div class="w">
+    <div>
+      <h2>Шестой кофе в подарок</h2>
+      <p>За каждый напиток ставим штамп, а 5% от суммы возвращаем бонусами. Ими можно оплатить до половины следующего заказа.</p>
+    </div>
+    <div>
+      <div class="stamps" id="stamps" role="img" aria-label="Карта со штампами"></div>
+      <div class="left" id="left"></div>
+      <div class="pts" id="pts"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.roast .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:center}
+.ph{border-radius:24px;overflow:hidden;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ph:hover img{transform:scale(1.03)}
+.roast p{font-size:19px;color:var(--mute)}
+@media(max-width:760px){.roast .w{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="roast">
+  <div class="w">
+    <div class="ph"><img src="roast.webp" alt="Пробник с зёрнами достают из ростера во время обжарки"></div>
+    <div>
+      <h2>Обжариваем сами, каждую неделю</h2>
+      <p style="margin-top:20px">Зерно приезжает зелёным, мы обжариваем его небольшими партиями прямо в кофейне. Поэтому вкус у капучино в понедельник и в пятницу одинаковый.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{background:light-dark(#f4f2ef,#1b1815);padding-bottom:0}
+.visit .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.addr{font-size:clamp(36px,5.5vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:24px 0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;font-size:18px;padding-bottom:88px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
+.vph{border-radius:24px 24px 0 0;aspect-ratio:4/5;max-height:620px}
+footer{padding:28px 0 96px;font-size:13px;color:var(--mute)}
+footer a{color:inherit}
+@media(max-width:760px){.visit .w{grid-template-columns:1fr;gap:0}.facts{padding-bottom:32px}.vph{aspect-ratio:3/2}}
+</style>
+<section class="visit" id="visit">
+  <div class="w">
+    <div>
+      <h2>Где нас найти</h2>
+      <div class="addr">ул. Центральная, 15</div>
+      <dl class="facts">
+        <dt>Часы</dt><dd>каждый день, 7:30–22:00</dd>
+        <dt>Телефон</dt><dd>+7 700 000 00 00</dd>
+        <dt>Instagram</dt><dd>@samal.coffee</dd>
+      </dl>
+    </div>
+    <div class="ph vph"><img src="barista.webp" alt="Бариста темперует молотый кофе в холдере у кофемашины"></div>
+  </div>
+</section>
+<footer><div class="w">Кофейня «Самал» — пример сайта, название и адрес придуманы. Фото: Takeaway, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; Jameswasswa, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; Wikimedia Commons.</div></footer>
+
+<style>
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:flex;justify-content:center;pointer-events:none}
+.dock a{pointer-events:auto;background:var(--ink);color:var(--bg);box-shadow:0 8px 30px rgba(0,0,0,.25);gap:14px;padding:0 22px;transform:translateY(120px);transition:transform .3s}
+.dock.on a{transform:none}
+</style>
+<div class="dock" id="dock"><a class="btn" href="#order" id="docka">Заказ</a></div>
+
+<script>
+{
+const M=[
+ {id:'cap',c:'Кофе',n:'Капучино',d:'300 мл, плотная молочная пенка',p:1200},
+ {id:'fla',c:'Кофе',n:'Флэт уайт',d:'Двойной эспрессо, меньше молока',p:1300},
+ {id:'lat',c:'Кофе',n:'Латте',d:'400 мл, мягкий и молочный',p:1300},
+ {id:'ame',c:'Кофе',n:'Американо',d:'300 мл',p:900},
+ {id:'esp',c:'Кофе',n:'Эспрессо',d:'Двойной, 60 мл',p:800},
+ {id:'raf',c:'Кофе',n:'Раф ванильный',d:'Сливки, ваниль, эспрессо',p:1500},
+ {id:'mat',c:'Не кофе',n:'Матча латте',d:'Японский зелёный чай с молоком',p:1500},
+ {id:'cac',c:'Не кофе',n:'Какао',d:'300 мл, на молоке',p:1100},
+ {id:'tea',c:'Не кофе',n:'Чай с облепихой',d:'Чайник 500 мл',p:1200},
+ {id:'cro',c:'Выпечка',n:'Круассан',d:'Сливочный, печём утром',p:800},
+ {id:'chs',c:'Выпечка',n:'Чизкейк',d:'Классический, кусок',p:1400},
+ {id:'snd',c:'Выпечка',n:'Сэндвич с курицей',d:'Чиабатта, сыр, соус',p:1700}
+];
+const T=[10,15,20,30];
+let cat='Кофе',cart={},pick=15,stamps=3,pts=240;
+const $=i=>document.getElementById(i);
+const f=n=>n.toLocaleString('ru-RU')+' ₸';
+const qty=m=>`<div class="qty"><button type="button" data-d="${m.id}" aria-label="Убрать: ${m.n}">−</button><span>${cart[m.id]}</span><button type="button" data-a="${m.id}" aria-label="Ещё: ${m.n}">+</button></div>`;
+function tabs(){$('tabs').innerHTML=[...new Set(M.map(m=>m.c))].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}
+function list(){
+ $('list').innerHTML=M.filter(m=>m.c===cat).map(m=>`<div class="row"><h3>${m.n}</h3><span class="pr">${f(m.p)}</span><p>${m.d}</p><div class="ctl">${cart[m.id]?qty(m):`<button type="button" class="add" data-a="${m.id}">Добавить</button>`}</div></div>`).join('');
+}
+function order(){
+ const ls=M.filter(m=>cart[m.id]);
+ const tot=ls.reduce((s,m)=>s+m.p*cart[m.id],0),n=ls.reduce((s,m)=>s+cart[m.id],0);
+ $('lines').innerHTML=ls.length?ls.map(m=>`<div class="ln"><span><b>${m.n}</b> · ${f(m.p)}</span><span style="display:flex;align-items:center;gap:16px">${qty(m)}<b style="min-width:84px;text-align:right">${f(m.p*cart[m.id])}</b></span></div>`).join(''):'<div class="empty">Пока пусто. Выберите напиток в меню выше.</div>';
+ $('tt').textContent=f(tot);$('bn').textContent='+'+Math.round(tot*.05);
+ $('go').disabled=!n;
+ $('times').innerHTML=T.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===pick}">${t} мин</button>`).join('');
+ $('docka').textContent=`Заказ: ${n} · ${f(tot)}`;
+ $('dock').classList.toggle('on',n>0);
+}
+function bonus(){
+ $('stamps').innerHTML=Array.from({length:6},(_,i)=>`<div class="st${i<stamps?' on':''}">${i<stamps?'<svg width="55%" viewBox="0 0 24 24" fill="none" stroke="#8e1b2b" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':''}</div>`).join('');
+ const l=6-stamps;
+ $('left').textContent=l?`Ещё ${l} — и кофе в подарок`:'Следующий кофе — подарок';
+ $('pts').textContent=`На карте ${pts} бонусов · пример`;
+}
+function all(){list();order();bonus()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c){cat=b.dataset.c;tabs();list()}
+ else if(b.dataset.a){cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;$('done').hidden=true;all()}
+ else if(b.dataset.d){const k=b.dataset.d;if(--cart[k]<1)delete cart[k];all()}
+ else if(b.dataset.t){pick=+b.dataset.t;order()}
+});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ls=M.filter(m=>cart[m.id]);if(!ls.length)return;
+ const tot=ls.reduce((s,m)=>s+m.p*cart[m.id],0);
+ const cups=ls.filter(m=>m.c!=='Выпечка').reduce((s,m)=>s+cart[m.id],0);
+ const add=Math.round(tot*.05);
+ pts+=add;stamps=Math.min(6,stamps+cups);cart={};
+ const d=$('done');d.textContent=`${$('nm').value.trim()||'Готово'}, заказ принят. Будет готов через ${pick} мин, начислили ${add} бонусов.`;
+ all();d.hidden=false;
+});
+tabs();all();
+}
+</script>
+</body>
+</html>
