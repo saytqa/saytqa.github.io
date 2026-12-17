@@ -44,25 +44,59 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </style>
 </head>
 <body>
-<!-- НОВЫЙ ГОД 2027: весь блок до «/НОВЫЙ ГОД» можно удалить после 15 января -->
+<!-- ПРАЗДНИКИ: стиль включается сам по дате. Календарь — в скрипте ниже (HOLS). Просмотр любого: ?hol=ny, ?hol=mar8, ?hol=nauryz, ?hol=unity, ?hol=defender, ?hol=victory, ?hol=capital, ?hol=const, ?hol=rep, ?hol=ind -->
 <style>
-.ny{background:#0f3b2e;color:#fff;font-size:15px;font-weight:600;text-align:center;padding:10px 16px;line-height:1.4}
-.ny a{color:#ffd76a;text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}
-.top{border-bottom:0}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;
- background:radial-gradient(circle at 12px 9px,#e23b3b 0 4px,transparent 5px) 0 0/96px 14px,
- radial-gradient(circle at 36px 9px,#ffd76a 0 4px,transparent 5px) 0 0/96px 14px,
- radial-gradient(circle at 60px 9px,#2fbf71 0 4px,transparent 5px) 0 0/96px 14px,
- radial-gradient(circle at 84px 9px,#4fc3f7 0 4px,transparent 5px) 0 0/96px 14px,
- linear-gradient(#5b4a3a,#5b4a3a) 0 4px/100% 1.5px no-repeat;animation:tw 2.4s steps(2) infinite}
+.hb{display:none;font-size:15px;font-weight:600;text-align:center;padding:10px 16px;line-height:1.4;background:var(--hb,#0f3b2e);color:var(--hbi,#fff)}
+.hb a{color:var(--hba,#ffd76a);text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}
+html[data-hol] .hb{display:block}
+html[data-hol] .hero .stage::before{background:var(--stage)}
+#snow{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero{position:relative}.hero .w{position:relative;z-index:1}
+/* Новый год */
+html[data-hol=ny]{--hb:#0f3b2e;--hba:#ffd76a;--tree:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath fill='%231f6b4f' d='M30 4 8 38h12L4 62h16L0 84h60L40 62h16L40 38h12z'/%3E%3Cpath fill='%23f4f8fb' d='M30 4 22 16h16zM18 42l-4 6h8zM44 44l-3 5h6z'/%3E%3Crect x='26' y='84' width='8' height='6' fill='%235b4a3a'/%3E%3C/svg%3E");
+ --stage:var(--tree) 6% 96%/64px 96px no-repeat,var(--tree) 94% 96%/44px 66px no-repeat,radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/34px 34px,#0f3b2e}
+html[data-hol=ny] .hero .stage::before{box-shadow:inset 0 16px 0 #f4f8fb}
+html[data-hol=ny] #snow{display:block}
+html[data-hol=ny] .top{border-bottom:0}
+html[data-hol=ny] .top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;
+ background:radial-gradient(circle at 12px 9px,#e23b3b 0 4px,transparent 5px) 0 0/96px 14px,radial-gradient(circle at 36px 9px,#ffd76a 0 4px,transparent 5px) 0 0/96px 14px,radial-gradient(circle at 60px 9px,#2fbf71 0 4px,transparent 5px) 0 0/96px 14px,radial-gradient(circle at 84px 9px,#4fc3f7 0 4px,transparent 5px) 0 0/96px 14px,linear-gradient(#5b4a3a,#5b4a3a) 0 4px/100% 1.5px no-repeat;animation:tw 2.4s steps(2) infinite}
 @keyframes tw{50%{filter:brightness(1.5) saturate(1.3)}}
-.hero{position:relative}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.hero .w{position:relative;z-index:1}
-.hero .stage::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath fill='%231f6b4f' d='M30 4 8 38h12L4 62h16L0 84h60L40 62h16L40 38h12z'/%3E%3Cpath fill='%23f4f8fb' d='M30 4 22 16h16zM18 42l-4 6h8zM44 44l-3 5h6z'/%3E%3Crect x='26' y='84' width='8' height='6' fill='%235b4a3a'/%3E%3C/svg%3E") 6% 96%/64px 96px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath fill='%231f6b4f' d='M30 4 8 38h12L4 62h16L0 84h60L40 62h16L40 38h12z'/%3E%3Cpath fill='%23f4f8fb' d='M30 4 22 16h16zM18 42l-4 6h8zM44 44l-3 5h6z'/%3E%3Crect x='26' y='84' width='8' height='6' fill='%235b4a3a'/%3E%3C/svg%3E") 94% 96%/44px 66px no-repeat,radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/34px 34px,#0f3b2e;box-shadow:inset 0 16px 0 #f4f8fb}
+/* 8 Марта: тюльпаны */
+html[data-hol=mar8]{--hb:#b3245c;--hba:#ffe0ec;--tul:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 58V26' stroke='%233f8f5a' stroke-width='3'/%3E%3Cpath fill='%233f8f5a' d='M20 46c-8-2-12-8-12-14 6 2 10 6 12 14z'/%3E%3Cpath fill='%23ffd2e2' d='M10 10l5 6 5-10 5 10 5-6v10c0 7-4 12-10 12S10 27 10 20z'/%3E%3C/svg%3E");
+ --stage:var(--tul) 0 100%/44px 66px repeat-x,#e04f86}
+/* Наурыз: казахский орнамент */
+html[data-hol=nauryz]{--hb:#0b5d6b;--hba:#ffd76a;--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%23ffc93c' stroke-width='2.5' stroke-linecap='round' d='M20 30V18m0 0c0-6-8-8-8-2 0 3 3 4 5 2M20 18c0-6 8-8 8-2 0 3-3 4-5 2'/%3E%3C/svg%3E");
+ --stage:var(--orn) 0 0/48px 48px,#0b5d6b}
+/* Государственные праздники: цвета флага */
+html[data-hol=unity],html[data-hol=capital],html[data-hol=const],html[data-hol=rep],html[data-hol=ind]{--hb:#00a3c4;--hbi:#fff;--hba:#ffe066;
+ --stage:radial-gradient(circle at 50% 38%,#ffd23f 0 46px,transparent 47px),repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,210,63,.55) 0 6deg,transparent 6deg 15deg),#00afca}
+/* 7 мая и 9 мая: спокойно, без украшений */
+html[data-hol=defender]{--hb:#2f4a3a;--hba:#ffd76a;--stage:#2f4a3a}
+html[data-hol=victory]{--hb:#7a1f1f;--hba:#ffd76a;--stage:#7a1f1f}
+html[data-hol=victory] .hb a{display:none}
+@media (prefers-reduced-motion:reduce){#snow{display:none!important}}
 </style>
-<div class="ny"><span data-t="ny1">С Новым 2027 годом! Встречайте год с новым сайтом для вашего бизнеса.</span><a href="#contact" data-t="ny2">Получить пример</a></div>
-<!-- /НОВЫЙ ГОД -->
+<div class="hb"><span data-t="hb"></span><a href="#contact" data-t="hb2">Получить пример</a></div>
+<script>
+/* Календарь праздников: [ключ, начало ММ-ДД, конец ММ-ДД, текст рус, текст каз] */
+(()=>{const HOLS=[
+ ['ny','12-17','01-15','С Новым годом! Встречайте год с новым сайтом для вашего бизнеса.','Жаңа жылыңызбен! Жаңа жылды бизнесіңізге арналған жаңа сайтпен қарсы алыңыз.'],
+ ['mar8','03-05','03-09','С 8 Марта! Поздравляем всех женщин и тех, кто ведёт свой бизнес.','8 Наурыз мерекесімен! Барлық әйелдерді және өз бизнесін жүргізетіндерді құттықтаймыз.'],
+ ['nauryz','03-18','03-25','Наурыз құтты болсын! Пусть весна принесёт вашему бизнесу новых клиентов.','Наурыз құтты болсын! Көктем бизнесіңізге жаңа клиенттер әкелсін.'],
+ ['unity','04-29','05-02','С Днём единства народа Казахстана!','Қазақстан халқының бірлігі күнімен!'],
+ ['defender','05-05','05-07','С Днём защитника Отечества!','Отан қорғаушылар күнімен!'],
+ ['victory','05-08','05-10','С Днём Победы! Помним и гордимся.','Жеңіс күнімен! Еске аламыз және мақтан тұтамыз.'],
+ ['capital','07-04','07-07','С Днём столицы!','Елорда күнімен!'],
+ ['const','08-28','08-31','С Днём Конституции Республики Казахстан!','Қазақстан Республикасы Конституциясы күнімен!'],
+ ['rep','10-23','10-26','С Днём Республики!','Республика күнімен!'],
+ ['ind','12-14','12-16','С Днём Независимости Казахстана!','Қазақстанның Тәуелсіздік күнімен!']];
+const q=new URLSearchParams(location.search).get('hol');
+const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+const h=HOLS.find(x=>q?x[0]===q:(x[1]<=x[2]?md>=x[1]&&md<=x[2]:md>=x[1]||md<=x[2]));
+if(!h)return;document.documentElement.dataset.hol=h[0];
+document.querySelector('.hb [data-t=hb]').textContent=h[3];window.HOL={kk:h[4]};})();
+</script>
+<!-- /ПРАЗДНИКИ -->
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -288,7 +322,25 @@ textarea{min-height:110px;padding:12px 14px;resize:vertical;line-height:1.45}
 input[type=file]{padding:10px 12px;min-height:auto}
 .fnote{background:var(--soft);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:15px}
 .wa{background:#1fa855;color:#fff;width:100%}.wa:hover{background:#178f47}
-footer{padding:28px 0;font-size:14px;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--bg)}
+.pick:hover,.vh:focus-visible+.pick{border-color:var(--tq)}
+.pb{background:var(--soft);color:var(--tqd);font-weight:700;padding:10px 16px;border-radius:10px}
+.pc{color:var(--mute);font-size:15px}
+.ft{padding:56px 0 96px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+.ft .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.fcol{display:flex;flex-direction:column;gap:8px}
+.fcol>b{color:var(--ink);font-size:16px;margin-bottom:4px}
+.fcol .logo{margin:0}
+.fcol a{color:var(--ink);text-decoration:none}.fcol a:hover{color:var(--tqd)}
+.fbrand p{max-width:26em}
+.ft .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:760px){.ft .w{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px 12px 14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transition:transform .2s,opacity .2s}
+.fab:hover{transform:translateY(-2px)}
+.fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+@media(max-width:520px){.fab{padding:14px}.fab span{display:none}.ft{padding-bottom:96px}}
+
 @media(max-width:860px){.ct .w{grid-template-columns:1fr;gap:28px}}
 </style>
 <section class="ct" id="contact">
@@ -308,13 +360,21 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
       <label><span data-t="f3">Город</span><input id="city" autocomplete="address-level2"></label>
       <label><span data-t="f4">Instagram (если есть)</span><input id="insta" placeholder="@vash_biznes" autocapitalize="none"></label>
       <label><span data-t="f5">Ваши идеи для сайта</span><textarea id="ideas" data-tp="f5p" placeholder="Например: хочу меню с фото, запись онлайн, тёмные цвета"></textarea></label>
-      <label><span data-t="f6">Фото вашего бизнеса</span><input id="photos" type="file" accept="image/*" multiple><div class="hint" data-t="f6h">Выберите фото, чтобы мы знали, сколько их. Сами фото прикрепите в чате WhatsApp после отправки.</div></label>
+      <label><span data-t="f6">Фото вашего бизнеса</span><input id="photos" class="vh" type="file" accept="image/*" multiple><span class="pick"><span class="pb" aria-hidden="true">📷 <span data-t="fpick">Выбрать фото</span></span><span id="pcount" class="pc" data-t="fnone">Фото не выбраны</span></span><div class="hint" data-t="f6h">Выберите фото, чтобы мы знали, сколько их. Сами фото прикрепите в чате WhatsApp после отправки.</div></label>
       <button class="wa" type="submit" data-t="fb">Отправить в WhatsApp</button>
       <div class="fnote" id="fnote" hidden data-t="fnote">Откроется WhatsApp с вашей заявкой. Фото прикрепите в чате через скрепку 📎</div>
     </form>
   </div>
 </section>
-<footer><div class="w"><span data-t="ft">Saytqa.kz — сайты для бизнеса в Казахстане.</span> <span data-t="ft2">Фото в примерах — Wikimedia Commons, авторы указаны на страницах примеров.</span></div></footer>
+<footer class="ft">
+  <div class="w">
+    <div class="fcol fbrand"><a class="logo" href="#top">Sayt<b>qa</b>.kz</a><p data-t="ft">Сайты для бизнеса в Казахстане. Сначала бесплатный пример, оплата — только если понравится.</p></div>
+    <nav class="fcol" aria-label="Разделы"><b data-t="fnav">Разделы</b><a href="#what" data-t="n1b">Что входит</a><a href="#examples" data-t="n2b">Примеры</a><a href="#price" data-t="n3b">Цена</a><a href="#reviews" data-t="n6b">Отзывы</a><a href="#faq" data-t="n4b">Вопросы</a></nav>
+    <div class="fcol"><b data-t="fcon">Контакты</b><span data-t="m1b">Менеджер: заказ и цена</span><a href="https://wa.me/77715105659">+7 771 510 56 59</a><span data-t="m2b">Разработчик сайтов</span><a href="https://wa.me/77473401538">+7 747 340 15 38</a></div>
+  </div>
+  <div class="w fbot"><span>© Saytqa.kz</span><span data-t="ft2">Фото в примерах — Wikimedia Commons, авторы указаны на страницах примеров.</span></div>
+</footer>
+<a class="fab" id="fab" href="https://wa.me/77715105659?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82." aria-label="Написать в WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 1c-1-.4-1.9-1.3-2.4-2.4l1-1-1-2L9 9.5z" fill="#fff" stroke="none"/></svg><span data-t="fab">Написать</span></a>
 
 <script>
 {
@@ -337,9 +397,10 @@ const KK={
  f1:'Бизнес атауы',f2:'Немен айналысасыз',f3:'Қала',fb:'WhatsApp-қа жіберу',ferr:'Бизнес атауын жазыңыз',
  n6:'Пікірлер',f4:'Instagram (бар болса)',f5:'Сайтқа арналған идеяларыңыз',f5p:'Мысалы: фотосы бар мәзір, онлайн жазылу, қою түстер',f6:'Бизнесіңіздің фотолары',f6h:'Қанша фото екенін білуіміз үшін таңдаңыз. Фотолардың өзін жібергеннен кейін WhatsApp чатында тіркеңіз.',fnote:'WhatsApp өтініміңізбен ашылады. Фотоларды чатта қыстырғыш 📎 арқылы тіркеңіз.',
  rh:'Пікірлер',rfh:'Пікір қалдыру',r1:'Атыңыз',r2:'Бизнесіңіз',r3:'Баға',r4:'Пікір',rerr:'Бірнеше сөз жазыңыз',rb:'Пікір жіберу',rn:'Пікір тексерілгеннен кейін сайтта пайда болады.',
- ny1:'Жаңа 2027 жылыңызбен! Жаңа жылды бизнесіңізге арналған жаңа сайтпен қарсы алыңыз.',ny2:'Мысал алу',
- ft:'Saytqa.kz — Қазақстандағы бизнеске арналған сайттар.',ft2:'Мысалдардағы фотолар — Wikimedia Commons, авторлары мысал беттерінде көрсетілген.'
+ hb2:'Мысал алу',fpick:'Фото таңдау',fnone:'Фото таңдалмаған',fnav:'Бөлімдер',fcon:'Байланыс',n1b:'Не кіреді',n2b:'Мысалдар',n3b:'Баға',n4b:'Сұрақтар',n6b:'Пікірлер',m1b:'Менеджер: тапсырыс және баға',m2b:'Сайт әзірлеушісі',fab:'Жазу',
+ ft:'Қазақстандағы бизнеске арналған сайттар. Алдымен тегін мысал, ұнаса ғана төлейсіз.',ft2:'Мысалдардағы фотолар — Wikimedia Commons, авторлары мысал беттерінде көрсетілген.'
 };
+if(window.HOL)KK.hb=HOL.kk;
 const RU={};
 document.querySelectorAll('[data-t]').forEach(e=>RU[e.dataset.t]=e.textContent);
 const ic='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00a3b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -387,6 +448,7 @@ function render(){
  $('stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-pressed="${i<=rate}" aria-label="${i}">★</button>`).join('');
  const sel=$('kind'),cur=sel.selectedIndex;
  sel.innerHTML=d.K.map(k=>`<option>${k}</option>`).join('');if(cur>0)sel.selectedIndex=cur;
+ $('photos').dispatchEvent(new Event('change'));
 }
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){rate=+s.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s<=rate));return}
  const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(_){}render()});
@@ -409,12 +471,14 @@ $('rform').addEventListener('submit',e=>{
  if(!t){$('rtext').focus();return}
  location.href=WA+encodeURIComponent(D[lang].rev($('rname').value.trim(),$('rbiz').value.trim(),rate,t));
 });
+$('photos').addEventListener('change',()=>{const n=$('photos').files.length,c=$('pcount');c.dataset.n=n;c.textContent=n?(lang==='kk'?`Таңдалды: ${n}`:`Выбрано: ${n}`):(lang==='kk'?KK.fnone:RU.fnone)});
+new IntersectionObserver(e=>$('fab').classList.toggle('hide',e.some(x=>x.isIntersecting))).observe($('contact'));
 render();
 }
 </script>
 <script>
-/* НОВЫЙ ГОД: снег, удалить вместе с блоком выше */
-(()=>{const c=document.getElementById('snow');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+/* ПРАЗДНИКИ: снег для Нового года */
+(()=>{const c=document.getElementById('snow');if(!c||document.documentElement.dataset.hol!=='ny'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const x=c.getContext('2d');let W,H,F=[],on=true;
 const rs=()=>{const r=devicePixelRatio||1;W=c.offsetWidth;H=c.offsetHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)};
 rs();addEventListener('resize',rs);
