@@ -30,11 +30,12 @@ html{scroll-behavior:smooth}
 .demo a{color:inherit}
 /* hero */
 .hero{position:relative;min-height:min(86vh,780px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);overflow:hidden}
-.hero::before{content:"";position:absolute;width:min(110vw,820px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#f3e1bf,var(--sand) 60%,#dfc08a);right:-22%;top:12%;opacity:.75}
+.hero .big{position:absolute;z-index:0;width:min(92vw,640px);aspect-ratio:1;border-radius:50%;object-fit:cover;right:-14%;top:64px;box-shadow:0 0 0 14px var(--sand),0 30px 60px -20px rgba(60,40,20,.35);background:var(--sand)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,240,231,0) 40%,rgba(246,240,231,.8) 64%,var(--card) 82%)}
 .hero>*{position:relative;z-index:1}
 .bar{display:flex;align-items:center;gap:20px;min-height:70px}
-.logo{font-weight:900;font-size:26px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;margin-right:auto;text-transform:uppercase}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;margin-right:auto;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
 .logo i{font-style:normal;color:var(--acc)}
 .bar nav{display:flex;gap:22px}
 .bar nav a{color:var(--ink);text-decoration:none;font-weight:500;opacity:.85}
@@ -47,7 +48,7 @@ html{scroll-behavior:smooth}
 .b1{background:var(--acc);color:#fff}.b1:hover{background:var(--acc2)}
 .b2{color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);background:#fff}.b2:hover{background:var(--soft)}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
-@media(max-width:700px){.bar nav{display:none}.hero::before{right:-45%;top:6%}}
+@media(max-width:700px){.bar nav{display:none}.hero .big{right:-22%;top:58px}}
 /* facts */
 .facts{background:var(--soft);color:var(--ink);padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -62,11 +63,13 @@ html{scroll-behavior:smooth}
 .tabs button{flex:none;background:var(--soft);color:var(--ink);min-height:42px;padding:0 16px;border-radius:999px;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
 .list{columns:2 420px;column-gap:56px}
-.row{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row{break-inside:avoid;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .ph{grid-row:1/span 2;grid-column:1;width:76px;height:76px;border-radius:16px;object-fit:cover;background:var(--soft);display:block}
+.row h3{grid-row:1;grid-column:2}.row .pr{grid-row:1;grid-column:3;justify-self:end}.row p{grid-row:2;grid-column:2}
 .row h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .row .pr{font-size:19px;font-weight:800;white-space:nowrap;color:var(--acc2)}
 .row p{color:var(--mute);font-size:15px}
-.ctl{grid-row:2;grid-column:2;justify-self:end}
+.ctl{grid-row:2;grid-column:3;justify-self:end}
 .add{background:var(--acc);color:#fff;min-height:44px;padding:0 18px}.add:hover{background:var(--acc2)}
 .qty{display:flex;align-items:center;gap:4px}
 .qty button{width:44px;padding:0;min-height:44px;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}
@@ -111,8 +114,9 @@ footer a{color:inherit}
 <div class="demo">Это пример сайта от <a href="https://saytqa.github.io/">Saytqa.kz</a>. Меню и цены взяты из меню Burger bro в Instagram.</div>
 
 <header class="hero" id="home">
+  <img class="big" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&amp;h=900&amp;fit=crop&amp;auto=format&amp;q=70" alt="Большой бургер с говядиной, сыром и овощами" fetchpriority="high">
   <div class="w bar">
-    <a class="logo" href="#home">Burger <i>bro</i></a>
+    <a class="logo" href="#home"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=120&amp;h=120&amp;fit=crop&amp;auto=format&amp;q=70" alt="">Burger <i>bro</i></a>
     <nav aria-label="Разделы"><a href="#menu">Меню</a><a href="#order">Заказ</a><a href="#visit">Адрес</a></nav>
   </div>
   <div class="w hb">
@@ -138,7 +142,7 @@ footer a{color:inherit}
   <div class="w">
     <div class="mtop">
       <h2>Меню</h2>
-      <p class="note">Цены в тенге. В меню кафе указано: обслуживание 10%.</p>
+      <p class="note">Цены в тенге. В меню кафе указано: обслуживание 10%. Фото для примера, их можно заменить на фото блюд кафе.</p>
     </div>
     <div class="tabs" id="tabs" role="group" aria-label="Разделы меню"></div>
     <div class="list" id="list"></div>
@@ -182,7 +186,7 @@ footer a{color:inherit}
   </div>
 </section>
 
-<footer><div class="w">Пример сайта для Burger bro, сделан <a href="https://saytqa.github.io/">Saytqa.kz</a>. Меню и цены взяты из меню кафе в Instagram, адрес и часы из 2ГИС.</div></footer>
+<footer><div class="w">Пример сайта для Burger bro, сделан <a href="https://saytqa.github.io/">Saytqa.kz</a>. Меню и цены взяты из меню кафе в Instagram, адрес и часы из 2ГИС. Фото для примера с <a href="https://unsplash.com/license">Unsplash</a>.</div></footer>
 
 <a class="btn fab" id="fab" href="#order" hidden>Заказ · <span id="fabt">0 ₸</span></a>
 
@@ -310,6 +314,24 @@ const MENU=[
 ['drinks','Разливная кола','',600],
 ['drinks','Piko сок детский','',350],
 ['drinks','Айран','',250]];
+const U='https://images.unsplash.com/photo-';
+const PH={burger:'1568901346375-23c9450c58cd',double:'1572802419224-296b0aeee0d9',burger2:'1586190848861-99aa4a171e90',wings:'1567620832903-9fc6debc209f',fried:'1562967916-eb82221dfb92',fries:'1630384060421-cb20d0e0649d',fries2:'1598679253544-2c97992403ea',wedges:'1518013431117-eb1465fa5752',rings:'1639024471283-03518883512d',cheese:'1623653387945-2fd25214f8fc',pizza:'1513104890138-7c749659a591',pizza2:'1565299624946-b28f40a0ae38',pizza3:'1574071318508-1cdbab80d002',pizza4:'1604382354936-07c5d9983bd3',hotdog:'1612392062631-94dd858cba88',hotdog2:'1638368593249-7cadb261e8b3',wrap:'1719282431565-3b30bb7d2658',sandwich:'1553909489-cd47e0907980',baguette:'1539252554453-80ab65ce3586',sushi:'1579584425555-c3ce17fd4351',sushi2:'1579871494447-9811cf80d66c',sushi3:'1611143669185-af224c5e3252',combo:'1613319300832-a105da5bd34e',combo2:'1638860238433-4879f3b08331',crepe:'1519676867240-f03562e64548',crepe2:'1515467837915-15c4777ba46a',tea:'1544787219-7f47ccb76574',tea2:'1573784540576-21ddeff9479b',boba:'1558857563-b371033873b8',shake:'1572490122747-3968b75cc699',shake2:'1553787499-6f9133860278',shake3:'1577805947697-89e18249d767',smoothie:'1615478503562-ec2d8aa0e24e',smoothie2:'1622597467836-f3285f2131b8',lemon:'1523677011781-c91d1bbe2f9e',lemon2:'1575596510825-f748919a2bf7',cola:'1554866585-cd94860890b7',cola2:'1624552184280-9e9631bbeee9'};
+function pick(i){const[c,n]=MENU[i];const t=n.toLowerCase();const alt=(a,b)=>i%2?b:a;
+ if(c==='basket')return /стрипс/.test(t)?PH.fried:PH.wings;
+ if(c==='sides'){if(/кольц/.test(t))return PH.rings;if(/сыр/.test(t))return PH.cheese;if(/наггет|попкорн/.test(t))return PH.fried;if(/дольк|шарик/.test(t))return PH.wedges;if(/сосиск|ассорти/.test(t))return PH.fries2;return PH.fries}
+ if(c==='pizza')return[PH.pizza,PH.pizza2,PH.pizza3,PH.pizza4][i%4];
+ if(c==='burger'){if(/дабл|микс/.test(t))return PH.double;return alt(PH.burger,PH.burger2)}
+ if(c==='hotdog')return alt(PH.hotdog,PH.hotdog2);
+ if(c==='shawarma'){if(/шаурма/.test(t))return PH.wrap;if(/багет/.test(t))return PH.baguette;return PH.sandwich}
+ if(c==='sushi')return[PH.sushi,PH.sushi2,PH.sushi3][i%3];
+ if(c==='sets'){if(/^сет/.test(t))return[PH.sushi3,PH.sushi][i%2];if(/чизбургер/.test(t))return PH.combo2;if(/боксмастер/.test(t))return PH.combo;if(/крылыш/.test(t))return PH.wings;return PH.pizza2}
+ if(c==='blini')return alt(PH.crepe,PH.crepe2);
+ if(c==='tea')return alt(PH.tea,PH.tea2);
+ if(c==='milk')return PH.boba;
+ if(c==='shake'){if(/смузи/.test(t))return alt(PH.smoothie,PH.smoothie2);return[PH.shake,PH.shake2,PH.shake3][i%3]}
+ if(c==='lemon')return alt(PH.lemon,PH.lemon2);
+ if(/айран/.test(t))return PH.shake2;if(/bonaqua|сок/.test(t))return PH.lemon2;return alt(PH.cola,PH.cola2)}
+function img(i){const m=document.createElement('img');m.className='ph';m.loading='lazy';m.decoding='async';m.alt='';m.width=76;m.height=76;m.src=U+pick(i)+'?w=160&h=160&fit=crop&auto=format&q=60';m.onerror=()=>{m.onerror=null;m.src=U+PH.burger+'?w=160&h=160&fit=crop&auto=format&q=60'};return m}
 const KINDS=['Заберу сам','Поем в кафе'];
 const TIMES=['20 мин','40 мин','1 час','Ко времени'];
 let cat='basket',kind=0,time=0;const cart={};
@@ -321,7 +343,7 @@ function tabs(){const el=$('#tabs');el.innerHTML='';CATS.forEach(([k,t])=>{const
 function ctl(i){const q=cart[i]||0;const d=document.createElement('div');d.className='ctl';
  if(!q){const b=document.createElement('button');b.className='add';b.type='button';b.textContent='Добавить';b.setAttribute('aria-label','Добавить: '+nameOf(i));b.onclick=()=>chg(i,1);d.append(b)}
  else{d.className+=' qty';const m=document.createElement('button');m.type='button';m.textContent='−';m.setAttribute('aria-label','Меньше');m.onclick=()=>chg(i,-1);const s=document.createElement('span');s.textContent=q;const p=document.createElement('button');p.type='button';p.textContent='+';p.setAttribute('aria-label','Больше');p.onclick=()=>chg(i,1);d.append(m,s,p)}return d}
-function list(){const el=$('#list');el.innerHTML='';MENU.forEach((it,i)=>{if(it[0]!==cat)return;const r=document.createElement('div');r.className='row';r.innerHTML=`<h3></h3><span class="pr">${fmt(it[3])}</span><p></p>`;r.querySelector('h3').textContent=it[1];r.querySelector('p').textContent=it[2];r.append(ctl(i));el.append(r)})}
+function list(){const el=$('#list');el.innerHTML='';MENU.forEach((it,i)=>{if(it[0]!==cat)return;const r=document.createElement('div');r.className='row';r.innerHTML=`<h3></h3><span class="pr">${fmt(it[3])}</span><p></p>`;r.querySelector('h3').textContent=it[1];r.querySelector('p').textContent=it[2];r.prepend(img(i));r.append(ctl(i));el.append(r)})}
 function total(){return Object.entries(cart).reduce((s,[i,q])=>s+MENU[i][3]*q,0)}
 function lines(){const el=$('#lines');el.innerHTML='';const ks=Object.keys(cart);if(!ks.length){el.innerHTML='<p class="empty">Пока пусто. Выберите блюда в меню.</p>'}
  ks.forEach(i=>{const r=document.createElement('div');r.className='ln';const t=document.createElement('span');t.textContent=nameOf(i)+' · '+fmt(MENU[i][3]*cart[i]);r.append(t,ctl(i));el.append(r)});
